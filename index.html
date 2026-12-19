@@ -10,6 +10,12 @@
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play 13152413郭炫礽_37號取了沒_全班連線.</tw-noscript></noscript></tw-story>
 <tw-storydata name="13152413郭炫礽_37號取了沒_全班連線" startnode="1" creator="Twine" creator-version="2.11.1" format="Harlowe" format-version="3.3.9" ifid="C1A196B5-B10E-42C8-9D91-A429A8493595" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">*{box-sizing:border-box}
+#host-login37{margin:12px 0;color:var(--sage);font-size:15px;font-weight:700}
+#host-password37{display:block;width:100%;font:inherit;color:var(--ink);background:white;padding:12px;border:1px solid var(--border);border-radius:10px;margin-top:5px;min-height:48px}
+#notice37{color:var(--wine);font-weight:700;font-size:15px}
+#confirm37{position:fixed;inset:0;z-index:10000;background:#30202099;display:flex;align-items:center;justify-content:center;padding:20px}
+#confirm37 section{background:#fff8ed;color:#342424;padding:24px;border-radius:16px;max-width:460px;box-shadow:0 12px 40px #0004}
+#confirm37 button{font:inherit;padding:10px 17px;border:0;border-radius:8px;margin:8px;background:#882b3d;color:white;cursor:pointer}
 :root{--wine:#882b3d;--ink:#342424;--muted:#745e55;--sugar:#fffdf6;--blush:#fce6de;--sage:#185c50;--border:#dbcaba}
 html,body{min-height:100%;background:#f9f2e4;color:var(--ink);font:17px/1.67 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;margin:0;scroll-padding-top:75px;overflow-x:hidden}
 body{background:radial-gradient(ellipse at 15% 0%,#ffeddb,transparent 50%),radial-gradient(ellipse at 100% 95%,#ece5c9,transparent 51%),#f8f0e2;min-height:100vh}
@@ -108,7 +114,52 @@ tw-passage h3{font-size:25px}.quote{margin:13px 0;padding-left:12px;font-size:1e
 }
 @media(max-width:375px){.right{padding:19px 14px}tw-passage h2{font-size:28px}#nav .phase{display:none}.slug{font-size:12px}.ticket{gap:6px;font-size:13px;padding:9px 7px}.micro{font-size:12px}tw-passage{padding:18px 13px}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{transition:none!important;animation:none!important}}
-</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* =========================================================
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">// 頁面內密碼欄與訊息，支援不提供瀏覽器 prompt/alert/confirm 的環境。
+function hostKey37(){
+  var page=pageEl(),field=page.querySelector('#host-password37');
+  if(!field){hostField37();field=page.querySelector('#host-password37');}
+  if(!field)return '';
+  var key=field.value.trim();
+  if(!key){field.focus();notice37('請輸入出題組密碼，再按加入遊戲。');}
+  return key;
+}
+function hostField37(){
+  var page=pageEl();if(!page)return;
+  var nick=page.querySelector('#nickname');if(!nick)return;
+  var wrap=page.querySelector('#host-login37');
+  if(nick.value.trim()!=='出題組'){
+    if(wrap)wrap.remove();return;
+  }
+  if(wrap)return;
+  wrap=document.createElement('div');wrap.id='host-login37';
+  var label=document.createElement('label');label.htmlFor='host-password37';label.textContent='出題組密碼';
+  var field=document.createElement('input');field.type='password';field.id='host-password37';field.autocomplete='current-password';field.placeholder='輸入出題組密碼';
+  field.setAttribute('aria-label','出題組密碼');
+  wrap.appendChild(label);wrap.appendChild(field);nick.insertAdjacentElement('afterend',wrap);
+  field.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();login();}});
+}
+document.addEventListener('input',function(e){if(e.target.id==='nickname')hostField37();});
+function notice37(text){
+  var page=pageEl();if(!page)return;
+  var msg=page.querySelector('#notice37');
+  if(!msg){msg=document.createElement('p');msg.id='notice37';msg.setAttribute('role','alert');page.appendChild(msg);}
+  msg.textContent=text;
+}
+function confirm37(text,accept){
+  if(document.getElementById('confirm37'))return;
+  var veil=document.createElement('div');veil.id='confirm37';
+  var panel=document.createElement('section');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','確認重新開始');
+  var label=document.createElement('p');label.textContent=text;
+  var cancel=document.createElement('button');cancel.textContent='取消';
+  var yes=document.createElement('button');yes.textContent='確認重新開始';
+  var previous=document.activeElement;
+  function close(){veil.remove();if(previous)previous.focus();}
+  cancel.onclick=close;yes.onclick=function(){close();accept();};
+  veil.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();(document.activeElement===cancel?yes:cancel).focus();}});
+  panel.appendChild(label);panel.appendChild(cancel);panel.appendChild(yes);veil.appendChild(panel);document.body.appendChild(veil);cancel.focus();
+}
+
+/* =========================================================
    設定區：只需要改這裡
    ========================================================= */
 var SHEET_URL  = "https://script.google.com/macros/s/AKfycbz3SKWDUnDA_h0pq6SBZmky5ZGGeeNdbOHYAX3t3_PTvR9JdwBcyA-O1iDJjecFcNX9/exec"; // Apps Script 部署後的網址（結尾是 /exec）；還沒貼＝單機模式
@@ -353,14 +404,14 @@ function login() {
     return;
   }
   if (online && name === "出題組") {                        // 出題組登入：輸入密碼
-    var key = (prompt("請輸入出題組密碼") || "").trim();
+    var key = hostKey37();
     if (!key) return;
     loggingIn = true;
     document.body.classList.add("logging-in");             // 按鈕顯示「驗證中…」
     update("?action=check&key=" + encodeURIComponent(key), true).then(function (d) {
       loggingIn = false;
       document.body.classList.remove("logging-in");
-      if (d.error || !d.round) { alert(d.error || "連線失敗，請再試一次"); return; }
+      if (d.error || !d.round) { notice37(d.error || "連線失敗，請再試一次"); return; }
       me = { id: "teacher", name: "出題組", key: key };   // 出題組身分不記住，重新整理要再輸入密碼
       document.body.classList.add("teacher");
       goTo(progress || LOBBY);
@@ -469,7 +520,13 @@ tbar.addEventListener("click", function (e) {
   var act = btn.getAttribute("data-act");
   if (act === "logout") { me = null; document.body.classList.remove("teacher"); goTo(LOGIN); return; }
   if (act === "back") { goTo(progress || LOBBY); return; }   // 結束預覽，回到目前進度
-  if (act === "reset" && !confirm("確定要重新開始嗎？\n全班會回到大廳重新作答（之前的紀錄仍保留在試算表）。")) return;
+  if (act === "reset") {
+    confirm37("確定要重新開始嗎？全班會回到大廳，之前紀錄仍保留。",function(){
+      btn.disabled=true;
+      teacherAction(act, "").then(function(){btn.disabled=false;});
+    });
+    return;
+  }
   btn.disabled = true;
   teacherAction(act, btn.getAttribute("data-page") || "").then(function () { btn.disabled = false; });
 });
@@ -482,9 +539,9 @@ function teacherAction(act, page) {
   return update("?action=" + act + "&key=" + encodeURIComponent(me.key) + "&page=" + encodeURIComponent(page), true)
     .then(function (d) {
       busy = false;
-      if (d.error) { alert(d.error); return; }
+      if (d.error) { notice37(d.error); return; }
       if (d.round) { goTo(d.progress || LOBBY); }        // 出題組畫面跟著跳到剛開放的頁面
-      else { alert("連線失敗，請再按一次"); }
+      else { notice37("連線失敗，請再按一次"); }
     });
 }
 
